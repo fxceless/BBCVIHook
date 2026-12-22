@@ -9,6 +9,8 @@ struct Request {
     uint64_t args[14];
 };
 Request request(Kind kind, uint64_t model, Position pos, float yaw);
+Request object_request(uint64_t model, Position pos, bool dynamic);
+bool enqueue_object(uint64_t model, Position pos, bool dynamic);
 enum class Grant { weapon, quantity, deferred };
 Request inventory_request(Grant mode,Entity ped,uint32_t key,int count,int fit=2);
 bool enqueue_item(Entity ped,uint32_t key,int count,int fit);

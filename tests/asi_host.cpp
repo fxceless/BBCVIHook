@@ -1,5 +1,7 @@
 #include "runtime.h"
 #include <cstdio>
+#include <chrono>
+#include <thread>
 #include <cstring>
 #include <string>
 
@@ -112,7 +114,41 @@ void test_sound(hook::Context *c) {
 }
 void test_sound_state(hook::Context *c) { c->result[0]=1; }
 void test_stop(hook::Context *c) { if (c->count==2 && c->args[0]==70 && !c->args[1]) rings=0; }
+// Input for the optional original-script replay only. Drive the first wheel
+// page through the same game controls a player uses, then walk to cancel.
+bool dance_replay{},streamed{};
+void dance_button(hook::Context *c) {
+    const bool holding=(frame>=70 && frame<120) || (frame>=200 && frame<250) ||
+                       (frame>=350 && frame<400) || (frame>=550 && frame<600);
+    c->result[0]=holding && c->count==2 && c->args[1]==0xAD7FCC5B;
+}
+void dance_axis(hook::Context *c) {
+    float axis=0;
+    const uint32_t key=c->count==2?uint32_t(c->args[1]):0;
+    if (key==0xA6B769E9) axis=frame<150?0.f:frame<300?.71f:frame<500?-1.f:.71f;
+    if (key==0x27A5EBC0) axis=frame<150?-1.f:frame<300?-.71f:frame<500?0.f:-.71f;
+    if (key==0x5418D8AB && frame>=460 && frame<490) axis=-1.f;
+    std::memcpy(c->result,&axis,sizeof axis);
+}
+void dance_coords(hook::Context *c) {
+    const float coords[3]{2.f,3.f,4.f};
+    std::memcpy(c->result,coords,sizeof coords);
+}
+void stream_prop(hook::Context *) {
+    if (streamed) return;
+    streamed=true;
+    std::puts("Replay delayed first model request by 240 ms");
+    std::this_thread::sleep_for(std::chrono::milliseconds(240));
+}
 hook::Handler resolve(const hook::Entry &entry) {
+    if (dance_replay) switch (entry.id) {
+    case 0x6471F11FF69D8A77ULL:return test_player;
+    case 0xD1F0E9882BD42914ULL:case 0xF848F103C6D37271ULL:return test_sound_state;
+    case 0x6C660BB25792A0F9ULL:return dance_coords;
+    case 0x9DB903CF05D701C5ULL:return stream_prop;
+    case 0x6A8DA5B50C5DE432ULL:return dance_button;
+    case 0xACD84A9C13C36472ULL:return dance_axis;
+    }
     if (services) switch (entry.id) {
     case 0x6471F11FF69D8A77ULL:return test_player;
     case 0x5C09919CEC2DCB5DULL:return test_bag;
@@ -147,6 +183,7 @@ hook::Handler resolve(const hook::Entry &entry) {
 }
 #define EXPORT extern "C" __declspec(dllexport)
 EXPORT void open_test(const wchar_t *dir) {
+    dance_replay=std::filesystem::is_regular_file(std::filesystem::path(dir)/"scripts/bbc_replay_probe.luau");
     services=std::filesystem::is_regular_file(std::filesystem::path(dir)/"scripts/aa_services.luau");
     hook::connect({write_log,
         [](const char*,const char*,const char*,const char*,bool(*get)(),void(*set)(bool)){

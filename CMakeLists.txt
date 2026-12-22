@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(BBCVIHook VERSION 0.5.9.3 LANGUAGES C CXX)
+project(BBCVIHook VERSION 0.5.9.4 LANGUAGES C CXX)
 if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "Use Visual Studio 2022 x64")
 endif()

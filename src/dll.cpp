@@ -100,7 +100,7 @@ void initialize(uintptr_t image, uint32_t tls_index) {
     if (!lookup(hash) || !title::resolve(*lookup(hash))) log("Unavailable native " #name);
 #include "natives.def"
 #undef BBCVI_NATIVE
-    log((std::string("v0.5.9.3 ready on ") + profile.name + ", ABI 1, " +
+    log((std::string("v0.5.9.4 ready on ") + profile.name + ", ABI 1, " +
          std::to_string(profile.count) + " native IDs").c_str());
     load(directory, image, tls_index);
 }

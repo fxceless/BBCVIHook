@@ -360,7 +360,7 @@ EXPORT bool gameStoryKnown(){return stock::profile(host);}
 EXPORT int getGameBuildName(char *out,int cap) {
     return copy_to(host.stamp==0x6AF783D4 ? "Xbox Series 1.0.2.1" : "",out,cap);
 }
-EXPORT int getHookBuild(char *out,int cap) {return copy_to("BBCVIHook 0.5.9.3 playtest",out,cap);}
+EXPORT int getHookBuild(char *out,int cap) {return copy_to("BBCVIHook 0.5.9.4 playtest",out,cap);}
 EXPORT int getLayerName(char *out,int cap) {return copy_to(module_name(nullptr),out,cap);}
 EXPORT int getLogPath(char *out,int cap) {
     return copy_to(scripts::root.empty()?string():(scripts::root/"vise.log").u8string(),out,cap);

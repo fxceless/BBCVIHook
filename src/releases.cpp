@@ -40,7 +40,7 @@ template<size_t N> void copy(char (&out)[N],const std::string &s){
 }
 void fetch(Entry &e,unsigned generation){
     if(!repository(e.repo))return;
-    Http session{WinHttpOpen(L"BBCVIHook/0.5.9.3",WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,nullptr,nullptr,0)};
+    Http session{WinHttpOpen(L"BBCVIHook/0.5.9.4",WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,nullptr,nullptr,0)};
     if(!session.h)return;
     WinHttpSetTimeouts(session.h,3500,3500,3500,5000);
     Http github{WinHttpConnect(session.h,L"api.github.com",INTERNET_DEFAULT_HTTPS_PORT,0)};
@@ -105,7 +105,7 @@ void start(const wchar_t *root){
     s.answer=preference=="1"?1:preference=="0"?0:-1;
     s.first=GetTickCount64();
     auto& bbc=s.sources[L""];
-    copy(bbc.result.name,"BBCVIHook");copy(bbc.result.current,"0.5.9.3");
+    copy(bbc.result.name,"BBCVIHook");copy(bbc.result.current,"0.5.9.4");
     bbc.repo=read(s.settings,L"updates",L"github");
     bbc.prefix="BBCVIHook";
 }

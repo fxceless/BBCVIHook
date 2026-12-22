@@ -53,6 +53,15 @@ int wmain(int argc, wchar_t **argv) {
     CHECK(person.count == 14 && person.args[1] == 0x400000003F800000ULL && person.args[2] == 0x40400000);
     CHECK(person.args[3] == 0x3F800000 && person.args[10] == 1 && !person.args[13]);
     CHECK(car.args[4] == person.args[1] && car.args[6] == person.args[3] && car.args[7] == 0x10100);
+    auto chair=object_request(123,p,false);
+    auto physics=object_request(123,p,true);
+    CHECK(chair.id==box.id && chair.count==11 && chair.type==box.type && !chair.args[6]);
+    CHECK(physics.args[6]==1 && physics.args[4]==1 && !physics.args[10]);
+    CHECK(!object_request(123,{32768,0,0,0},false).id);
+    CHECK(!object_request(123,{0,-32768,0,0},true).id);
+    CHECK(!object_request(123,{0,0,-2700,0},true).id);
+    CHECK(!object_request(0,p,false).id);
+    CHECK(!enqueue_object(123,p,true)); // Mock host has no streaming service.
     CHECK(box.count == 11 && box.args[1] == person.args[1] && box.args[4] == 1);
     uint64_t prog[48]{}, mod[7]{}, records[34]{}, heap[720]{}, task[8]{}, slots[3]{};
     uint64_t range[]{uintptr_t(mod),0,UINT64_C(23) | (UINT64_C(25)<<32)};

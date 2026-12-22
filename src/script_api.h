@@ -7,6 +7,7 @@
 
 struct lua_State;
 namespace scripts {
+void account_native_delay(lua_State *,uint64_t started,const char *operation);
 void offer_pose(void*);
 int pose_change(unsigned op,uintptr_t ped,uint64_t owner,unsigned channel,const PoseRecord* rows=nullptr,unsigned n=0);
 uintptr_t ped_pointer(vice::Entity);

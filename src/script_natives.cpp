@@ -1,4 +1,5 @@
 #include "script_api.h"
+#include "spawn.h"
 #include "mission.h"
 #include "story.h"
 #include "saves.h"
@@ -22,7 +23,6 @@ using vice::Position;
 using vice::Entity;
 extern "C" BOOL spawnPed(uint64_t, Position, float, Entity *);
 extern "C" BOOL spawnVehicle(uint64_t, Position, float, Entity *);
-extern "C" BOOL spawnObject(uint64_t,Position,Entity*);
 extern "C" int hudHint(const char*,const char*,float);
 extern "C" void drawText(const char *,float,float,float,uint32_t,int);
 namespace scripts {
@@ -386,9 +386,17 @@ int synthetic(lua_State *L,std::string_view name,std::string_view sig) {
         lua_pushinteger(L,hudHint(title.c_str(),body.c_str(),finite_arg(L,5)));return 1;
     }
     if (name=="VISE::_CREATE_OBJECT" && (sig=="u64,v3->i32" || sig=="u64,v3,b->i32")) {
+        const bool hasFlag=sig=="u64,v3,b->i32";
+        if (lua_gettop(L)!=(hasFlag?7:6)) luaL_error(L,"object argument count does not match signature");
         Position pos{finite_arg(L,4),finite_arg(L,5),finite_arg(L,6),0};
-        Entity out{};
-        lua_pushinteger(L,spawnObject(number(L,3),pos,&out));return 1;
+        const bool dynamic=!hasFlag || (lua_isboolean(L,7)?lua_toboolean(L,7):luaL_checkinteger(L,7)!=0);
+        // The Luau ABI returns queue acceptance. Only the separate ASI
+        // spawnObject export waits for a concrete entity handle.
+        const auto model=number(L,3);
+        const auto started=GetTickCount64();
+        const bool queued=vice::enqueue_object(model,pos,dynamic);
+        account_native_delay(L,started,"VISE::_CREATE_OBJECT");
+        lua_pushinteger(L,queued);return 1;
     }
     if ((name=="VISE::_SHOW_SUBTITLE" && sig=="buf,i32->u32") ||
         (name=="VISE::_CLEAR_SUBTITLE" && sig=="u32->b")) {
@@ -549,8 +557,10 @@ int native_lua(lua_State *L) {
         types[returns++]=t;
     }
     BbcviResult r{};
+    const auto started=GetTickCount64();
     const auto status=buffers.count ? buffers.invoke(L,id,args,count,&r)
                                     : host.api->invoke(id,args,count,BBCVI_RAW,&r);
+    account_native_delay(L,started,name.data());
     if (status!=BBCVI_OK) luaL_error(L,"native refused %s (%d)",name.data(),status);
     if((id==0x09692ffdaab262acull || id==0x2591839edc08b3d0ull || id==0x15c345efbc2ed6f4ull) && count)
         screen::scaleMarker(uint32_t(args[0]),uint32_t(r.words[0]));

@@ -90,7 +90,8 @@ struct Script {
     std::vector<std::pair<std::string,std::string>> startup_events;
     Json store=Json::object();
     bool dirty{},active{},write_error{};
-    ULONGLONG deadline{};
+    ULONGLONG deadline{},nativeAllowance{};
+    bool reportedSlowCall{};
     ~Script() {if (vm) lua_close(vm);}
 };
 std::vector<std::unique_ptr<Script>> scripts;
@@ -1208,7 +1209,10 @@ bool globals(lua_State *L) {
         auto path=fs::u8path(string_arg(l,1));
         if (path.has_root_path() || path.extension()!=L".wav" ||
             std::find(path.begin(),path.end(),fs::path(".."))!=path.end()) {lua_pushnil(l);return 1;}
-        lua_pushboolean(l,PlaySoundW((sources/path).c_str(),nullptr,SND_FILENAME|SND_ASYNC|SND_NODEFAULT));return 1;
+        const auto started=GetTickCount64();
+        const auto played=PlaySoundW((sources/path).c_str(),nullptr,SND_FILENAME|SND_ASYNC|SND_NODEFAULT);
+        account_native_delay(l,started,"audio.play");
+        lua_pushboolean(l,played);return 1;
     });
     lua_setfield(L,-2,"audio");
     lua_newtable(L);
@@ -1270,11 +1274,13 @@ void dispatch(Script &s,const std::string &channel,const Json *payload=nullptr) 
         if (std::none_of(it->second.begin(),it->second.end(),[=](const auto &h){return h.token==token;})) continue;
         auto L=s.vm;
         s.deadline=GetTickCount64()+100;
+        s.nativeAllowance=channel=="tick"?400:0;
         lua_getref(L,ref);
         if (payload) push_json(L,*payload);
         s.executing=true;
         int error=lua_pcall(L,payload?1:0,0,0);
         s.executing=false;
+        s.nativeAllowance=0;
         while (s.clips) {--s.clips;vice::pop_clip();}
         if (error) {
             failure(s);
@@ -1348,6 +1354,23 @@ void launch(const fs::path &path) {
     if (prior==scripts.end()) scripts.push_back(std::move(script));
     else *prior=std::move(script);
 }
+}
+// A cold game service can occupy several frames. Only credit time measured
+// inside a slow host call. Never reset expired deadlines, extend nested exports,
+// or let repeated calls grant more than 400 ms across the entire tick listener.
+void account_native_delay(lua_State *L,uint64_t started,const char *operation) {
+    const auto elapsed=GetTickCount64()-started;
+    if (elapsed<32) return;
+    auto &s=self(L);
+    if (s.busy || !s.nativeAllowance || started>s.deadline) return;
+    const auto credit=std::min(elapsed,s.nativeAllowance);
+    s.nativeAllowance-=credit;
+    s.deadline+=credit;
+    if (!s.reportedSlowCall) {
+        s.reportedSlowCall=true;
+        log(s.name+" slow game call "+std::string(operation,std::min<size_t>(std::strlen(operation),96))+
+            " took "+std::to_string(elapsed)+" ms, excluded "+std::to_string(credit)+" ms");
+    }
 }
 namespace {
 struct Layout {

@@ -169,7 +169,8 @@ vise.events.on("bbc_probe", function(event)
 end)
 )";
     open_test(dir.c_str());
-    const uint32_t frames=phone_client ? 800u : 30u;
+    const bool long_run=phone_client || fs::is_regular_file(dir/"scripts/bbc_replay_probe.luau");
+    const uint32_t frames=long_run ? 800u : 30u;
     auto a=GetModuleHandleW(L"mixed_a.asi"),b=GetModuleHandleW(L"mixed_b.dll");
     CHECK(a && b && GetModuleHandleW(L"ClockASI.asi"));
     auto first=reinterpret_cast<int(*)()>(GetProcAddress(a,"progress"));
@@ -182,7 +183,7 @@ end)
         // Run the native sleep fixture at 5ms intervals until its first resume.
         uint64_t ms=n<=3 ? n*5 : n*16;
         // The Luau host measures real elapsed time independently of the ASI scheduler.
-        if (phone_client) Sleep(16);
+        if (long_run) Sleep(16);
         advance_test(n,ms);
         advance_test(n,ms+1);
     }

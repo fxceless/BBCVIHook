@@ -263,7 +263,7 @@ std::string scrub(std::string text){
 }
 void collect(Archive &zip,const fs::path &root){
     std::ostringstream info,mods;
-    info<<"BBCVIHook 0.5.9.3\nTitle stamp "<<std::hex<<vice::host.stamp<<"\nImage size "<<vice::host.image_size
+    info<<"BBCVIHook 0.5.9.4\nTitle stamp "<<std::hex<<vice::host.stamp<<"\nImage size "<<vice::host.image_size
         <<"\nNative count "<<std::dec<<vice::host.native_count<<"\n"<<Config{}.info()<<"\n";
     auto add=[&](const fs::path& file,const std::string &name,size_t cap){
         if(!fs::is_regular_file(file) || fs::is_symlink(file))return;

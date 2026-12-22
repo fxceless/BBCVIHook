@@ -83,6 +83,13 @@ Request request(Kind kind,uint64_t model,Position pos,float yaw) {
     }
     return job;
 }
+Request object_request(uint64_t model, Position pos, bool dynamic) {
+    if (std::abs(pos.x)>=32768.f || std::abs(pos.y)>=32768.f || std::abs(pos.z)>=2700.f)
+        return {};
+    auto job=request(Kind::object,model,pos,0.f);
+    if (job.id) job.args[6]=dynamic;
+    return job;
+}
 namespace {
 constexpr uint64_t delivery_id=0xF6B90B9A3B4F8493ULL, delivery_type=0x8DD851918FCDCCA4ULL;
 constexpr uint64_t bag_id=0x5C09919CEC2DCB5DULL, quantity_id=0x0368842118780FA2ULL,
@@ -156,7 +163,7 @@ bool consume(Ticket &ticket,Address heap,Entity &entity) {
     return true;
 }
 Ticket *submit(Request job) {
-    if (!job.id || !host.current || !host.current() || !host.wait ||
+    if (!job.id || !host.current || !host.current() ||
         !check_helpers(host.image,host.stamp,host.image_size) ||
         !callable(host.image+retain.offset) || !callable(host.image+discard.offset)) return nullptr;
     const auto state=local_state();
@@ -179,8 +186,17 @@ Ticket *submit(Request job) {
     }
     return nullptr;
 }
+// A script asking for acceptance owns no handle. The frame collector releases
+// the pinned ticket once the game finishes, including after a script reload.
+bool defer(Request job) {
+    auto ticket=submit(job);
+    if (!ticket) return false;
+    ticket->abandoned=true;
+    return true;
+}
 bool finish(Request job,Entity &out) {
     out={};
+    if (!host.wait) return false;
     Ticket *ticket=submit(job);
     if (!ticket) return FALSE;
     unsigned frames=0;
@@ -222,11 +238,14 @@ extern "C" __declspec(dllexport) int itemCount(Entity ped,uint32_t key) {
     return amount<0?-1:amount;
 }
 bool enqueue_item(Entity ped,uint32_t key,int count,int fit) {
-    if (auto job=submit(inventory_request(Grant::deferred,ped,key,count,fit))) {
-        job->abandoned=true; // No fiber waits for the result. Collect on a later frame.
-        return true;
-    }
-    return false;
+    return defer(inventory_request(Grant::deferred,ped,key,count,fit));
+}
+bool enqueue_object(uint64_t model,Position pos,bool dynamic) {
+    auto job=object_request(model,pos,dynamic);
+    if (!job.id || !host.current || !host.current()) return false;
+    constexpr uint64_t request_model=0x9DB903CF05D701C5ULL;
+    if (host.api->invoke(request_model,&model,1,BBCVI_RAW,nullptr)!=BBCVI_OK) return false;
+    return defer(job);
 }
 namespace {
 bool carries(Entity ped,uint32_t key,bool &value) {
