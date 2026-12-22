@@ -1,0 +1,11 @@
+/build/
+/build-*/
+/dist/
+*.zip
+/examples/*.lib
+/examples/*.obj
+/examples/*.exp
+/examples/*.dll
+/examples/*.asi
+/examples/*.pdb
+.vs/

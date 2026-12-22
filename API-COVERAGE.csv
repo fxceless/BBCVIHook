@@ -1,0 +1,695 @@
+surface,function,0.5.3,candidate
+ViceHook,addStoryCash,absent,bound
+ViceHook,addVehiclePart,bound,bound
+ViceHook,alertClose,absent,bound
+ViceHook,alertOpen,absent,bound
+ViceHook,alertPoll,absent,bound
+ViceHook,alertState,absent,bound
+ViceHook,alertUpdate,absent,bound
+ViceHook,audioError,bound,bound
+ViceHook,audioMove,absent,bound
+ViceHook,audioPlay,bound,bound
+ViceHook,audioPlayAt,absent,bound
+ViceHook,audioPlaying,bound,bound
+ViceHook,audioState,absent,bound
+ViceHook,audioStop,bound,bound
+ViceHook,audioVolume,bound,bound
+ViceHook,autosaveRunning,bound,bound
+ViceHook,awardAdd,absent,bound
+ViceHook,awardHas,absent,bound
+ViceHook,awardRemove,absent,bound
+ViceHook,beginMask,bound,bound
+ViceHook,blockGameInput,bound,bound
+ViceHook,blockGameKey,bound,bound
+ViceHook,cameraViewMode,absent,bound
+ViceHook,cameraViewModeSet,absent,bound
+ViceHook,captureScreen,absent,game_frame
+ViceHook,captureScreenState,absent,game_frame
+ViceHook,catalogGet,absent,bound
+ViceHook,catalogGetError,absent,bound
+ViceHook,clipBegin,absent,bound
+ViceHook,clipEnd,absent,bound
+ViceHook,createFont,bound,bound
+ViceHook,createTexture,bound,bound
+ViceHook,createTextureFromPixels,bound,bound
+ViceHook,drawBlur,absent,bound
+ViceHook,drawGameText,absent,bound
+ViceHook,drawGradient,absent,bound
+ViceHook,drawImage,bound,bound
+ViceHook,drawImageAdd,bound,bound
+ViceHook,drawImageFrame,bound,bound
+ViceHook,drawImagePart,absent,bound
+ViceHook,drawImagePartSdf,absent,bound
+ViceHook,drawLine,bound,bound
+ViceHook,drawPoly,bound,bound
+ViceHook,drawRect,bound,bound
+ViceHook,drawText,bound,bound
+ViceHook,drawTextFont,bound,bound
+ViceHook,drawTextStyled,absent,bound
+ViceHook,dropHeldSaves,bound,bound
+ViceHook,endMask,bound,bound
+ViceHook,entitiesOwnedBy,absent,bound
+ViceHook,entityOwnerGet,absent,bound
+ViceHook,entityOwnerSet,absent,bound
+ViceHook,eventEmit,bound,bound
+ViceHook,eventSubscribe,bound,bound
+ViceHook,eventUnsubscribe,bound,bound
+ViceHook,flowRun,absent,bound
+ViceHook,gameAtlas,absent,bound
+ViceHook,gameAtlasAt,absent,bound
+ViceHook,gameAtlasAtError,absent,bound
+ViceHook,gameAtlasAtGlyph,absent,bound
+ViceHook,gameAtlasAtIcon,absent,bound
+ViceHook,gameAtlasError,absent,bound
+ViceHook,gameAtlasFont,absent,bound
+ViceHook,gameAtlasGlyph,absent,bound
+ViceHook,gameAtlasIcon,absent,bound
+ViceHook,gameAtlasIconName,absent,bound
+ViceHook,gameAtlasSdf,absent,bound
+ViceHook,gameAtlasSdfError,absent,bound
+ViceHook,gameAtlasSdfGlyph,absent,bound
+ViceHook,gameFieldGet,absent,bound
+ViceHook,gameFieldInfo,absent,bound
+ViceHook,gameFieldSet,absent,bound
+ViceHook,gameFn,absent,bound
+ViceHook,gameImageSet,absent,bound
+ViceHook,gameInView,bound,bound
+ViceHook,gameStoryKnown,absent,bound
+ViceHook,getFlowActiveNodes,absent,bound
+ViceHook,getFlowState,absent,bound
+ViceHook,getGameBase,bound,bound
+ViceHook,getGameBuildName,absent,bound
+ViceHook,getGameImage,absent,bound
+ViceHook,getGameVersion,bound,bound
+ViceHook,getHookBuild,absent,bound
+ViceHook,getHookFeature,absent,bound
+ViceHook,getHookKey,bound,bound
+ViceHook,getHookVersion,bound,bound
+ViceHook,getImageInfo,bound,bound
+ViceHook,getLayerName,absent,bound
+ViceHook,getLogPath,absent,bound
+ViceHook,getMouseState,bound,bound
+ViceHook,getNativeCount,bound,bound
+ViceHook,getPadKind,absent,bound
+ViceHook,getPadState,bound,bound
+ViceHook,getPatterns,absent,bound
+ViceHook,getPluginCount,absent,bound
+ViceHook,getPluginInfo,absent,bound
+ViceHook,getPluginNeeds,absent,bound
+ViceHook,getPluginTime,absent,bound
+ViceHook,getTextWidth,bound,bound
+ViceHook,getTextWidthFont,bound,bound
+ViceHook,getVehicleParts,bound,bound
+ViceHook,giveItem,absent,bound
+ViceHook,giveWeapon,absent,bound
+ViceHook,holdGameSaves,bound,bound
+ViceHook,hookInstall,absent,bound
+ViceHook,hookRemove,absent,bound
+ViceHook,hudHint,absent,bound
+ViceHook,hudHintClear,absent,bound
+ViceHook,hudMessageStatus,absent,bound
+ViceHook,hudNotice,absent,bound
+ViceHook,hudNoticeClear,absent,bound
+ViceHook,hudObjective,absent,bound
+ViceHook,hudObjectiveClear,absent,bound
+ViceHook,hudObjectiveGet,absent,bound
+ViceHook,hudPrompt,absent,bound
+ViceHook,hudPromptDelete,absent,bound
+ViceHook,hudPromptFor,absent,bound
+ViceHook,hudPromptPressed,absent,bound
+ViceHook,hudPromptShown,absent,bound
+ViceHook,hudSubtitle,absent,bound
+ViceHook,hudSubtitleClear,absent,bound
+ViceHook,hudSubtitleCount,absent,bound
+ViceHook,inputClaim,absent,bound
+ViceHook,inputClaimsText,absent,bound
+ViceHook,inputConflicts,absent,bound
+ViceHook,inputOwnerIsTop,absent,bound
+ViceHook,inputOwnerPop,absent,bound
+ViceHook,inputOwnerPush,absent,bound
+ViceHook,inputOwnerTop,absent,bound
+ViceHook,inputRelease,absent,bound
+ViceHook,itemAwardGrant,absent,bound
+ViceHook,itemCount,absent,bound
+ViceHook,itemInfoAdd,absent,bound
+ViceHook,itemInfoHas,absent,bound
+ViceHook,itemInfoRemove,absent,bound
+ViceHook,itemPriceAdd,absent,bound
+ViceHook,itemPriceHas,absent,bound
+ViceHook,itemPriceRemove,absent,bound
+ViceHook,keyToText,bound,bound
+ViceHook,keyboardHandlerRegister,bound,bound
+ViceHook,keyboardHandlerUnregister,bound,bound
+ViceHook,layerBegin,absent,bound
+ViceHook,layerDraw,absent,bound
+ViceHook,layerEnd,absent,bound
+ViceHook,layerFree,absent,bound
+ViceHook,logLine,bound,bound
+ViceHook,mapMarkerAdd,absent,bound
+ViceHook,mapMarkerAddForEntity,absent,bound
+ViceHook,mapMarkerColour,absent,bound
+ViceHook,mapMarkerInfo,absent,bound
+ViceHook,mapMarkerMove,absent,bound
+ViceHook,mapMarkerName,absent,bound
+ViceHook,mapMarkerRemove,absent,bound
+ViceHook,mapMarkerScale,absent,bound
+ViceHook,mapMarkerSprite,absent,bound
+ViceHook,mapSpriteAdd,absent,bound
+ViceHook,mapSpriteRestore,absent,bound
+ViceHook,mapSpriteSwap,absent,bound
+ViceHook,memRead,absent,bound
+ViceHook,memWrite,absent,bound
+ViceHook,menuItemAdd,absent,bound
+ViceHook,menuItemInfo,absent,bound
+ViceHook,menuItemSet,absent,bound
+ViceHook,menuItemUse,absent,bound
+ViceHook,menuPageAdd,absent,bound
+ViceHook,menuPageInfo,absent,bound
+ViceHook,menuPageList,absent,bound
+ViceHook,menuPageOpen,absent,bound
+ViceHook,menuRegistryVersion,absent,bound
+ViceHook,menuTakeOpen,absent,bound
+ViceHook,moneyAdd,absent,bound
+ViceHook,moneyGet,absent,bound
+ViceHook,nativeCall,bound,bound
+ViceHook,nativeExists,bound,bound
+ViceHook,nativeInit,bound,bound
+ViceHook,nativePush64,bound,bound
+ViceHook,nativeWatch,absent,bound
+ViceHook,outfitApply,absent,bound
+ViceHook,outfitRelease,absent,bound
+ViceHook,outfitSave,absent,bound
+ViceHook,paintNearest,absent,data_required
+ViceHook,patternFind,absent,bound
+ViceHook,pauseRowAdd,absent,bound
+ViceHook,pauseRowInfo,absent,bound
+ViceHook,pauseRowPass,absent,bound
+ViceHook,pauseRowRemove,absent,bound
+ViceHook,pedAmmo,absent,bound
+ViceHook,pedAmmoSet,absent,bound
+ViceHook,pedBody,absent,bound
+ViceHook,pedBodySet,absent,bound
+ViceHook,pedBoneRotationClear,absent,bound
+ViceHook,pedBoneRotationSet,absent,bound
+ViceHook,pedBoneTransformClear,absent,bound
+ViceHook,pedBoneTransformSet,absent,bound
+ViceHook,pedWorn,absent,bound
+ViceHook,pedWornEquip,absent,bound
+ViceHook,pedWornKeys,absent,bound
+ViceHook,pedWornRemove,absent,bound
+ViceHook,pedWornRemoveCategories,absent,bound
+ViceHook,pedsDressed,absent,bound
+ViceHook,phoneAppAdd,absent,bound
+ViceHook,phoneAppRemove,absent,bound
+ViceHook,phoneAppShown,absent,bound
+ViceHook,phoneContacts,absent,bound
+ViceHook,phoneFocusedApp,absent,bound
+ViceHook,phoneHomeApps,absent,bound
+ViceHook,phoneHomeGeneration,absent,bound
+ViceHook,phoneHomeStatus,absent,bound
+ViceHook,phoneMessageState,absent,bound
+ViceHook,phoneMessages,absent,bound
+ViceHook,phoneScreenOpen,absent,bound
+ViceHook,phoneScreenShow,absent,bound
+ViceHook,phoneSimThreads,absent,bound
+ViceHook,phoneSims,absent,bound
+ViceHook,phoneThreads,absent,bound
+ViceHook,pictureDictionaryLoad,absent,bound
+ViceHook,pluginsReload,absent,bound
+ViceHook,poolCapacity,absent,bound
+ViceHook,preloadTextures,absent,bound
+ViceHook,presentRegister,absent,game_frame
+ViceHook,presentSeen,absent,game_frame
+ViceHook,presentUnregister,absent,game_frame
+ViceHook,radioStationAdd,absent,bound
+ViceHook,radioStationIcon,absent,bound
+ViceHook,radioStationNow,absent,bound
+ViceHook,radioStationRemove,absent,bound
+ViceHook,radioStationTune,absent,bound
+ViceHook,releaseTexture,bound,bound
+ViceHook,removeVehiclePart,bound,bound
+ViceHook,requestPluginReload,bound,bound
+ViceHook,rpfModInfo,absent,bound
+ViceHook,rpfModInstall,absent,bound
+ViceHook,rpfModJobOutput,absent,bound
+ViceHook,rpfModJobState,absent,bound
+ViceHook,rpfModList,absent,bound
+ViceHook,rpfModUninstall,absent,bound
+ViceHook,scriptFunctionCall,absent,bound
+ViceHook,scriptList,absent,bound
+ViceHook,scriptNativeAs,absent,bound
+ViceHook,scriptRegister,bound,bound
+ViceHook,scriptRegisterAdditionalThread,bound,bound
+ViceHook,scriptSpawnCount,absent,bound
+ViceHook,scriptSpawnCounts,absent,bound
+ViceHook,scriptStatics,absent,bound
+ViceHook,scriptUnregister,bound,bound
+ViceHook,scriptWait,bound,bound
+ViceHook,setFlowRunning,absent,bound
+ViceHook,setHookKey,bound,bound
+ViceHook,setPerfLog,bound,bound
+ViceHook,setTexturePixels,bound,bound
+ViceHook,settingsRowAdd,absent,bound
+ViceHook,settingsRowRemove,absent,bound
+ViceHook,settingsSectionAdd,absent,bound
+ViceHook,settingsSectionRemove,absent,bound
+ViceHook,shopItemAdd,absent,bound
+ViceHook,shopItemRemove,absent,bound
+ViceHook,shopItems,absent,bound
+ViceHook,showNotification,bound,bound
+ViceHook,spawnObject,bound,bound
+ViceHook,spawnPed,bound,bound
+ViceHook,spawnPedOutfit,absent,bound
+ViceHook,spawnVehicle,bound,bound
+ViceHook,streamFiles,absent,bound
+ViceHook,supportBundle,absent,bound
+ViceHook,textLabelClear,absent,bound
+ViceHook,textLabelGet,absent,bound
+ViceHook,textLabelSet,absent,bound
+ViceHook,textStyleCreate,absent,bound
+ViceHook,textureReplace,absent,game_stream
+ViceHook,textureSwapAdd,absent,game_stream
+ViceHook,textureSwapReads,absent,game_stream
+ViceHook,textureSwapRemove,absent,game_stream
+ViceHook,thumbGet,absent,bound
+ViceHook,thumbGetError,absent,bound
+ViceHook,timecycleClear,absent,bound
+ViceHook,timecycleSet,absent,bound
+ViceHook,timecycleVarClear,absent,bound
+ViceHook,timecycleVarGet,absent,bound
+ViceHook,timecycleVarSet,absent,bound
+ViceHook,uiPictureRestore,absent,bound
+ViceHook,uiPictureSwap,absent,bound
+ViceHook,unloadHandlerRegister,bound,bound
+ViceHook,updatesAnswer,absent,bound
+ViceHook,updatesCheck,absent,bound
+ViceHook,updatesList,absent,bound
+ViceHook,updatesState,absent,bound
+ViceHook,updatesStatus,absent,bound
+ViceHook,vehicleHandlingGet,absent,bound
+ViceHook,vehicleHandlingReset,absent,bound
+ViceHook,vehicleHandlingSet,absent,bound
+ViceHook,vehicleModFits,bound,bound
+ViceHook,vehiclePaintNearest,absent,data_required
+ViceHook,vehiclePartValue,absent,data_required
+ViceHook,vehiclePedal,absent,bound
+ViceHook,vehiclePlateGet,absent,bound
+ViceHook,vehiclePlateSet,absent,bound
+ViceHook,vehicleSirenTraffic,absent,bound
+ViceHook,vehicleWheels,absent,bound
+ViceHook,wardrobeItems,absent,bound
+ViceHook,weaponStatClear,absent,bound
+ViceHook,weaponStatGet,absent,bound
+ViceHook,weaponStatSet,absent,bound
+ViceHook,wheelItemAdd,absent,bound
+ViceHook,wheelItemHas,absent,bound
+ViceHook,wheelItemRemove,absent,bound
+ViceHook,worldGetAll,absent,bound
+VISE Luau,vise.anim.dict_exists,absent,bound
+VISE Luau,vise.anim.graph.get_bool,absent,bound
+VISE Luau,vise.anim.graph.get_float,absent,bound
+VISE Luau,vise.anim.graph.get_hash,absent,bound
+VISE Luau,vise.anim.graph.get_int,absent,bound
+VISE Luau,vise.anim.graph.has,absent,bound
+VISE Luau,vise.anim.graph.info,absent,bound
+VISE Luau,vise.anim.graph.list,absent,bound
+VISE Luau,vise.anim.graph.request_transition,absent,bound
+VISE Luau,vise.anim.graph.send_signal,absent,bound
+VISE Luau,vise.anim.graph.set_bool,absent,bound
+VISE Luau,vise.anim.graph.set_float,absent,bound
+VISE Luau,vise.anim.graph.set_hash,absent,bound
+VISE Luau,vise.anim.graph.set_int,absent,bound
+VISE Luau,vise.anim.graph.trigger_event,absent,bound
+VISE Luau,vise.anim.has_dict_loaded,absent,bound
+VISE Luau,vise.anim.hash,absent,bound
+VISE Luau,vise.anim.is_playing,absent,bound
+VISE Luau,vise.anim.list_custom,absent,bound
+VISE Luau,vise.anim.play,absent,bound
+VISE Luau,vise.anim.pose.clear,absent,bound
+VISE Luau,vise.anim.pose.clear_all,absent,bound
+VISE Luau,vise.anim.pose.is_available,absent,bound
+VISE Luau,vise.anim.pose.set,absent,bound
+VISE Luau,vise.anim.pose.set_many,absent,bound
+VISE Luau,vise.anim.release_dict,absent,bound
+VISE Luau,vise.anim.request_dict,absent,bound
+VISE Luau,vise.anim.stop,absent,bound
+VISE Luau,vise.audio.bank_loaded,bound,bound
+VISE Luau,vise.audio.bank_register,bound,bound
+VISE Luau,vise.audio.bank_unregister,bound,bound
+VISE Luau,vise.audio.engine_bind,absent,bound
+VISE Luau,vise.audio.engine_unbind,absent,bound
+VISE Luau,vise.audio.listener,absent,bound
+VISE Luau,vise.audio.move,absent,bound
+VISE Luau,vise.audio.play,bound,bound
+VISE Luau,vise.audio.play_at,absent,bound
+VISE Luau,vise.audio.playing,absent,bound
+VISE Luau,vise.audio.stop,absent,bound
+VISE Luau,vise.events.emit,bound,bound
+VISE Luau,vise.events.off,bound,bound
+VISE Luau,vise.events.on,bound,bound
+VISE Luau,vise.exports.call,absent,bound
+VISE Luau,vise.exports.has,absent,bound
+VISE Luau,vise.exports.list,absent,bound
+VISE Luau,vise.exports.provide,absent,bound
+VISE Luau,vise.exports.revoke,absent,bound
+VISE Luau,vise.gameui.available,bound,bound
+VISE Luau,vise.gameui.cancel,bound,bound
+VISE Luau,vise.gameui.game_atlas,absent,bound
+VISE Luau,vise.gameui.generation,absent,bound
+VISE Luau,vise.gameui.group,absent,bound
+VISE Luau,vise.gameui.group_close,absent,bound
+VISE Luau,vise.gameui.group_poll,absent,bound
+VISE Luau,vise.gameui.hud,absent,bound
+VISE Luau,vise.gameui.hud_poll,bound,bound
+VISE Luau,vise.gameui.map.row_add,absent,native_map
+VISE Luau,vise.gameui.map.row_remove,absent,native_map
+VISE Luau,vise.gameui.map.sprite_add,absent,bound
+VISE Luau,vise.gameui.map.sprite_remove,absent,bound
+VISE Luau,vise.gameui.map.sprite_swap,absent,bound
+VISE Luau,vise.gameui.map.style_add,absent,bound
+VISE Luau,vise.gameui.map.style_remove,absent,bound
+VISE Luau,vise.gameui.mission_flag,absent,bound
+VISE Luau,vise.gameui.notice,bound,bound
+VISE Luau,vise.gameui.page,absent,bound
+VISE Luau,vise.gameui.page_close,absent,bound
+VISE Luau,vise.gameui.page_poll,absent,bound
+VISE Luau,vise.gameui.page_update,absent,bound
+VISE Luau,vise.gameui.pause.row_add,absent,bound
+VISE Luau,vise.gameui.pause.row_remove,absent,bound
+VISE Luau,vise.gameui.phone.app_add,bound,bound
+VISE Luau,vise.gameui.phone.app_lock,absent,bound
+VISE Luau,vise.gameui.phone.app_poll,bound,bound
+VISE Luau,vise.gameui.phone.app_remove,bound,bound
+VISE Luau,vise.gameui.phone.call_end,bound,bound
+VISE Luau,vise.gameui.phone.call_show,bound,bound
+VISE Luau,vise.gameui.phone.call_state,absent,bound
+VISE Luau,vise.gameui.phone.call_update,bound,bound
+VISE Luau,vise.gameui.phone.contact_add,absent,bound
+VISE Luau,vise.gameui.phone.contact_choose,absent,bound
+VISE Luau,vise.gameui.phone.contact_clear,absent,bound
+VISE Luau,vise.gameui.phone.contact_poll,absent,bound
+VISE Luau,vise.gameui.phone.contact_remove,absent,bound
+VISE Luau,vise.gameui.phone.feed_post,absent,bbc_inbox
+VISE Luau,vise.gameui.phone.home_apps,absent,bound
+VISE Luau,vise.gameui.phone.home_status,absent,bound
+VISE Luau,vise.gameui.phone.is_open,bound,bound
+VISE Luau,vise.gameui.phone.label_rows,absent,bound
+VISE Luau,vise.gameui.phone.label_show,absent,bound
+VISE Luau,vise.gameui.phone.label_watch,absent,bound
+VISE Luau,vise.gameui.phone.message_send,absent,bbc_inbox
+VISE Luau,vise.gameui.phone.messages,absent,bound
+VISE Luau,vise.gameui.phone.open_app,absent,bound
+VISE Luau,vise.gameui.phone.overlay_set,absent,bound
+VISE Luau,vise.gameui.phone.picture_set,absent,bbc_inbox
+VISE Luau,vise.gameui.phone.reminder_add,absent,bbc_inbox
+VISE Luau,vise.gameui.phone.reminders,absent,bbc_inbox
+VISE Luau,vise.gameui.phone.screen_rect,absent,bound
+VISE Luau,vise.gameui.phone.screen_state,absent,bound
+VISE Luau,vise.gameui.phone.select_poll,bound,bound
+VISE Luau,vise.gameui.phone.select_watch,bound,bound
+VISE Luau,vise.gameui.phone.selected_app,absent,bound
+VISE Luau,vise.gameui.phone.set_screen_rect,absent,bound
+VISE Luau,vise.gameui.phone.unlocked_apps,absent,bound
+VISE Luau,vise.gameui.phone.wallpaper_set,absent,bound
+VISE Luau,vise.gameui.phone_contact_add,bound,bound
+VISE Luau,vise.gameui.phone_contact_poll,bound,bound
+VISE Luau,vise.gameui.phone_contact_remove,bound,bound
+VISE Luau,vise.gameui.picture_bind,absent,bound
+VISE Luau,vise.gameui.picture_load,bound,bound
+VISE Luau,vise.gameui.picture_release,absent,bound
+VISE Luau,vise.gameui.picture_rgba,absent,bound
+VISE Luau,vise.gameui.prompt,absent,bound
+VISE Luau,vise.gameui.prompt_hide,absent,bound
+VISE Luau,vise.gameui.prompt_pressed,absent,bound
+VISE Luau,vise.gameui.radio.station_add,absent,bound
+VISE Luau,vise.gameui.radio.station_remove,absent,bound
+VISE Luau,vise.gameui.radio.tile_set,absent,bound
+VISE Luau,vise.gameui.save_get,absent,slot_companion
+VISE Luau,vise.gameui.save_reset,absent,slot_companion
+VISE Luau,vise.gameui.save_set,absent,slot_companion
+VISE Luau,vise.gameui.settings.row_add,absent,bound
+VISE Luau,vise.gameui.settings.row_remove,absent,bound
+VISE Luau,vise.gameui.settings.section_add,absent,bound
+VISE Luau,vise.gameui.settings.section_remove,absent,bound
+VISE Luau,vise.gameui.status,bound,bound
+VISE Luau,vise.gameui.text_clear,bound,bound
+VISE Luau,vise.gameui.text_key,bound,bound
+VISE Luau,vise.gameui.text_key_release,bound,bound
+VISE Luau,vise.gameui.text_override,bound,bound
+VISE Luau,vise.gameui.text_set,absent,bound
+VISE Luau,vise.gameui.texture_set,absent,bound
+VISE Luau,vise.gameui.texture_set_release,absent,bound
+VISE Luau,vise.hot.keep,absent,bound
+VISE Luau,vise.hot.take,absent,bound
+VISE Luau,vise.input.is_down,absent,bound
+VISE Luau,vise.input.is_key_down,bound,bound
+VISE Luau,vise.input.just_pressed,absent,bound
+VISE Luau,vise.input.pad_axis,absent,bound
+VISE Luau,vise.input.pad_backend,absent,bound
+VISE Luau,vise.input.pad_connected,absent,bound
+VISE Luau,vise.input.pad_is_down,absent,bound
+VISE Luau,vise.input.pad_just_pressed,absent,bound
+VISE Luau,vise.input.pad_name,absent,bound
+VISE Luau,vise.input.pad_type,absent,bound
+VISE Luau,vise.item.is_available,absent,bound
+VISE Luau,vise.item.is_registered,absent,bound
+VISE Luau,vise.item.list_registered,absent,bound
+VISE Luau,vise.item.register_wheel_item,absent,bound
+VISE Luau,vise.joaat,bound,bound
+VISE Luau,vise.joaat_lit,absent,bound
+VISE Luau,vise.log,bound,bound
+VISE Luau,vise.memory.read,absent,bound
+VISE Luau,vise.memory.read_string,absent,bound
+VISE Luau,vise.menu.poll_cmd,absent,bound
+VISE Luau,vise.menu.sync,absent,bound
+VISE Luau,vise.mm3_64,absent,bound
+VISE Luau,vise.native.available,bound,bound
+VISE Luau,vise.native.call,bound,bound
+VISE Luau,vise.native.handle_valid,bound,bound
+VISE Luau,vise.native.interface_call,bound,bound
+VISE Luau,vise.native.resolve,bound,bound
+VISE Luau,vise.on_tick,bound,bound
+VISE Luau,vise.on_unload,bound,bound
+VISE Luau,vise.perf.now_ms,absent,bound
+VISE Luau,vise.perf.reset,absent,bound
+VISE Luau,vise.perf.stats,absent,bound
+VISE Luau,vise.platform,absent,bound
+VISE Luau,vise.shop.add_item,absent,bound
+VISE Luau,vise.shop.clear,absent,bound
+VISE Luau,vise.shop.is_available,absent,bound
+VISE Luau,vise.shop.observed_collections,absent,bound
+VISE Luau,vise.shop.observed_count,absent,bound
+VISE Luau,vise.shop.remove_item,absent,bound
+VISE Luau,vise.spawn.add_rule,absent,bound
+VISE Luau,vise.spawn.available,absent,bound
+VISE Luau,vise.spawn.clear,absent,bound
+VISE Luau,vise.spawn.is_enabled,absent,bound
+VISE Luau,vise.spawn.on_ped,absent,bound
+VISE Luau,vise.spawn.on_spawn,absent,bound
+VISE Luau,vise.spawn.on_vehicle,absent,bound
+VISE Luau,vise.spawn.remove,absent,bound
+VISE Luau,vise.spawn.set_enabled,absent,bound
+VISE Luau,vise.spawn.stats,absent,bound
+VISE Luau,vise.stats,absent,bound
+VISE Luau,vise.storage.clear,bound,bound
+VISE Luau,vise.storage.get,bound,bound
+VISE Luau,vise.storage.keys,bound,bound
+VISE Luau,vise.storage.remove,bound,bound
+VISE Luau,vise.storage.set,bound,bound
+VISE Luau,vise.story.flow_active_count,absent,bound
+VISE Luau,vise.story.flow_active_node,absent,bound
+VISE Luau,vise.story.flow_is_running,absent,bound
+VISE Luau,vise.story.flow_pass_node,absent,bound
+VISE Luau,vise.story.flow_refresh,absent,bound
+VISE Luau,vise.story.flow_status,absent,bound
+VISE Luau,vise.story.is_mission_active,absent,bound
+VISE Luau,vise.story.list_missions,absent,bound
+VISE Luau,vise.story.run_flow,absent,bound
+VISE Luau,vise.subtitle.clear,absent,bound
+VISE Luau,vise.subtitle.show,absent,bound
+VISE Luau,vise.time.clock,absent,bound
+VISE Luau,vise.time.date,absent,bound
+VISE Luau,vise.time.diff,absent,bound
+VISE Luau,vise.time.now,absent,bound
+VISE Luau,vise.timer.after,absent,bound
+VISE Luau,vise.timer.cancel,absent,bound
+VISE Luau,vise.timer.clear,absent,bound
+VISE Luau,vise.timer.every,absent,bound
+VISE Luau,vise.ui.available,bound,bound
+VISE Luau,vise.ui.button,absent,bound
+VISE Luau,vise.ui.canvas_create,absent,bound
+VISE Luau,vise.ui.canvas_destroy,absent,bound
+VISE Luau,vise.ui.canvas_draw,absent,bound
+VISE Luau,vise.ui.canvas_update,absent,bound
+VISE Luau,vise.ui.checkbox,absent,bound
+VISE Luau,vise.ui.draw_game_atlas,absent,bound
+VISE Luau,vise.ui.draw_image,absent,bound
+VISE Luau,vise.ui.draw_line,bound,bound
+VISE Luau,vise.ui.draw_rect,bound,bound
+VISE Luau,vise.ui.draw_rect_gradient,absent,bound
+VISE Luau,vise.ui.draw_rect_outline,absent,bound
+VISE Luau,vise.ui.draw_text,bound,bound
+VISE Luau,vise.ui.draw_text_px,absent,bound
+VISE Luau,vise.ui.load_font,absent,bound
+VISE Luau,vise.ui.measure_text,bound,bound
+VISE Luau,vise.ui.measure_text_px,absent,bound
+VISE Luau,vise.ui.on_hud,bound,bound
+VISE Luau,vise.ui.on_menu,absent,bound
+VISE Luau,vise.ui.pop_clip_rect,absent,bound
+VISE Luau,vise.ui.pop_color,absent,bound
+VISE Luau,vise.ui.pop_font,absent,bound
+VISE Luau,vise.ui.push_clip_rect,absent,bound
+VISE Luau,vise.ui.push_color,absent,bound
+VISE Luau,vise.ui.push_font,absent,bound
+VISE Luau,vise.ui.same_line,absent,bound
+VISE Luau,vise.ui.separator,absent,bound
+VISE Luau,vise.ui.slider_float,absent,bound
+VISE Luau,vise.ui.slider_int,absent,bound
+VISE Luau,vise.ui.text,absent,bound
+VISE Luau,vise.ui.viewport_size,bound,bound
+VISE Luau,vise.ui.window,absent,bound
+VISE Luau,vise.vehicle_addons.has,absent,bound
+VISE Luau,vise.vehicle_addons.list,absent,bound
+VISE Luau,vise.version,absent,bound
+VISE Luau,vise.wait,absent,bound
+VISE Luau,vise.wardrobe.add,absent,bound
+VISE Luau,vise.wardrobe.count,absent,bound
+VISE Luau,vise.wardrobe.get,absent,bound
+VISE Luau,vise.wardrobe.has,absent,bound
+VISE Luau,vise.weapon.ammo_catalog,absent,bound
+VISE Luau,vise.weapon.can_register,absent,bound
+VISE Luau,vise.weapon.catalog,absent,bound
+VISE Luau,vise.weapon.default_ammo,absent,bound
+VISE Luau,vise.weapon.find,absent,bound
+VISE Luau,vise.weapon.is_available,absent,bound
+VISE Luau,vise.weapon.is_registered,absent,bound
+VISE Luau,vise.weapon.list_registered,absent,bound
+VISE Luau,vise.weapon.register,absent,bound
+VISE Luau,vise.weapon.registered_count,absent,bound
+VISE C host,log,slot,slot
+VISE C host,register_tick,slot,slot
+VISE C host,unregister_tick,slot,slot
+VISE C host,query_capability,slot,slot
+VISE C host,register_ui,slot,slot
+VISE C host,unregister_ui,slot,slot
+VISE C host,invoke_native,slot,slot
+VISE C host,invoke_interface,slot,slot
+VISE C host,resolve_native_name,slot,slot
+VISE C host,is_menu_open,slot,slot
+VISE C host,target_image,slot,slot
+VISE C host,subscribe_event,slot,slot
+VISE C host,unsubscribe_event,slot,slot
+VISE C host,emit_event,slot,slot
+VISE C host,register_script,slot,slot
+VISE C host,unregister_script,slot,slot
+VISE C host,script_wait,slot,slot
+VISE C host,register_hud,slot,slot
+VISE C host,unregister_hud,slot,slot
+VISE C host,register_key,slot,slot
+VISE C host,unregister_key,slot,slot
+VISE C host,register_pause_entry,slot,slot
+VISE C host,unregister_pause_entry,slot,slot
+VISE C host,set_pause_page_active,slot,slot
+VISE C host,return_to_pause_entry,slot,slot
+VISE C host,register_hook,slot,slot
+VISE C host,unregister_hook,slot,slot
+VISE C host,read_log,slot,slot
+VISE C draw,draw_rect,slot,slot
+VISE C draw,draw_rect_outline,slot,slot
+VISE C draw,draw_line,slot,slot
+VISE C draw,draw_text,slot,slot
+VISE C draw,measure_text,slot,slot
+VISE C draw,draw_text_px,slot,slot
+VISE C draw,measure_text_px,slot,slot
+VISE C draw,draw_rect_gradient,slot,slot
+VISE C draw,push_clip_rect,slot,slot
+VISE C draw,pop_clip_rect,slot,slot
+VISE C draw,create_canvas,slot,slot
+VISE C draw,update_canvas,slot,slot
+VISE C draw,draw_canvas,slot,slot
+VISE C draw,destroy_canvas,slot,slot
+VISE C anim_pose,set_override,absent,slot
+VISE C anim_pose,clear_ped,absent,slot
+VISE C anim_pose,clear_owner,absent,slot
+VISE C anim_pose,is_hook_active,absent,slot
+VISE builtin,VISE::_ADD_CASH,absent,handler
+VISE builtin,VISE::_ADD_TEXT_MESSAGE,absent,handler
+VISE builtin,VISE::_BANK_CREDIT,absent,handler
+VISE builtin,VISE::_BANK_DEBIT,absent,handler
+VISE builtin,VISE::_BANK_ROOM,absent,handler
+VISE builtin,VISE::_CLEAR_OBJECTIVE,handler,handler
+VISE builtin,VISE::_CLEAR_SUBTITLE,absent,handler
+VISE builtin,VISE::_CLEAR_TEXT_LABEL,handler,handler
+VISE builtin,VISE::_CLEAR_TIMECYCLE_VAR_OVERRIDE,absent,handler
+VISE builtin,VISE::_CREATE_OBJECT,absent,handler
+VISE builtin,VISE::_CREATE_PED,handler,handler
+VISE builtin,VISE::_CREATE_VEHICLE,handler,handler
+VISE builtin,VISE::_FLOW_ACTIVE_COUNT,absent,handler
+VISE builtin,VISE::_FLOW_ACTIVE_NODE,absent,handler
+VISE builtin,VISE::_FLOW_IS_RUNNING,absent,handler
+VISE builtin,VISE::_FLOW_PASS_NODE,absent,handler
+VISE builtin,VISE::_FLOW_REFRESH,absent,handler
+VISE builtin,VISE::_FLOW_RUN,absent,handler
+VISE builtin,VISE::_FLOW_STATUS,absent,handler
+VISE builtin,VISE::_GAME_IMAGE_BASE,absent,handler
+VISE builtin,VISE::_GET_BANK_BALANCE,absent,handler
+VISE builtin,VISE::_GET_OUTFIT_COLLECTION_ITEM,absent,handler
+VISE builtin,VISE::_GET_TEXT_LABEL,handler,handler
+VISE builtin,VISE::_GET_TIMECYCLE_VAR,absent,handler
+VISE builtin,VISE::_GIVE_ITEM_TO_PED,absent,handler
+VISE builtin,VISE::_IS_MISSION_ACTIVE,absent,handler
+VISE builtin,VISE::_ITEM_INFO_ADD,absent,handler
+VISE builtin,VISE::_ITEM_INFO_COUNT,absent,handler
+VISE builtin,VISE::_ITEM_INFO_FIND,absent,handler
+VISE builtin,VISE::_ITEM_INFO_HASH_AT,absent,handler
+VISE builtin,VISE::_ITEM_INFO_PRELOAD,absent,handler
+VISE builtin,VISE::_ITEM_SET_ADD_LIKE,absent,handler
+VISE builtin,VISE::_ITEM_SET_ADD_SECTION,absent,handler
+VISE builtin,VISE::_ITEM_SET_ADD_TO_NODE,absent,handler
+VISE builtin,VISE::_ITEM_SET_NAME,absent,handler
+VISE builtin,VISE::_LOAD_OUTFIT_COLLECTION,absent,handler
+VISE builtin,VISE::_LX_BANK,absent,handler
+VISE builtin,VISE::_PHONE_CALL_STATE,absent,handler
+VISE builtin,VISE::_PHONE_END_CALL,absent,handler
+VISE builtin,VISE::_PHONE_INCOMING_CALL,absent,handler
+VISE builtin,VISE::_PHONE_NOTIFY,absent,handler
+VISE builtin,VISE::_PHONE_PLAY_SOUND,absent,handler
+VISE builtin,VISE::_REQUEST_MODEL_OUTFIT,absent,handler
+VISE builtin,VISE::_SET_ENTITY_CAN_BREAK,absent,handler
+VISE builtin,VISE::_SET_INTERACTION_PROMPT_TEXT,absent,handler
+VISE builtin,VISE::_SET_TEXT_LABEL,handler,handler
+VISE builtin,VISE::_SET_TIMECYCLE_VAR_OVERRIDE,absent,handler
+VISE builtin,VISE::_SET_UPDATE_REMINDER,absent,handler
+VISE builtin,VISE::_SHOW_HINT,absent,handler
+VISE builtin,VISE::_SHOW_OBJECTIVE,handler,handler
+VISE builtin,VISE::_SHOW_SUBTITLE,absent,handler
+VISE builtin,VISE::_SMS_CLEAR_THREAD,absent,handler
+VISE builtin,VISE::_SMS_POLL_REPLY,absent,handler
+VISE builtin,VISE::_SMS_SEND,absent,handler
+VISE builtin,VISE::_SMS_SET_REPLIES,absent,handler
+VISE builtin,VISE::_SOCIAL_ADD_COMMENT,absent,handler
+VISE builtin,VISE::_SOCIAL_ADD_POST,absent,handler
+VISE builtin,VISE::_SOCIAL_CLEAR,absent,handler
+VISE builtin,VISE::_SOCIAL_POLL_EVENT,absent,handler
+VISE builtin,VISE::_SOCIAL_REGISTER_PROFILE,absent,handler
+VISE builtin,VISE::_SOCIAL_REMOVE,absent,handler
+VISE builtin,VISE::_SOCIAL_SET_IMAGE,absent,handler
+VISE builtin,VISE::_SOCIAL_SET_INTERACT,absent,handler
+VISE builtin,VISE::_SOCIAL_SET_LIKE,absent,handler
+VISE builtin,VISE::_SOCIAL_SNAPSHOT,absent,handler
+VISE builtin,VISE::_START_GPS_ROUTE,absent,handler
+VISE builtin,VISE::_STORE_COUNTER_OPEN,absent,handler
+VISE builtin,VISE::_STORE_ITEM_ADD,absent,handler
+VISE builtin,VISE::_STORE_ITEM_INFO,absent,handler
+VISE builtin,VISE::_STORE_KIT_LOADED,absent,handler
+VISE builtin,VISE::_STORE_OPEN_SECTION,absent,handler
+VISE builtin,VISE::_STORE_RACKS_WATCH,absent,handler
+VISE builtin,VISE::_STORY_SAVE_WRITE_COUNT,absent,handler
+VISE builtin,VISE::_TEXT_SET,absent,handler
+VISE builtin,VISE::_WARDROBE_ADD_ITEM,absent,handler
+VISE builtin,VISE::_WARDROBE_GET_ITEM,absent,handler
+VISE builtin,VISE::_WARDROBE_GRANT,absent,handler
+VISE builtin,VISE::_WARDROBE_GRANT_V,absent,handler
+VISE builtin,VISE::_WARDROBE_HAS_ITEM,absent,handler
+VISE builtin,VISE::_WARDROBE_ITEM_COUNT,absent,handler
+VISE builtin,VISE::_WARDROBE_SLOT_OF,absent,handler

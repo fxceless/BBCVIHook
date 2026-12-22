@@ -1,0 +1,8 @@
+The script runtime includes Luau and JSON for Modern C++.
+Their license texts accompany this kit in Luau-LICENSE.txt and json-LICENSE.MIT.
+
+The native name index uses game function identifiers cross-checked against the
+1.0.2.1 executable. Function spellings and return sizes were checked using
+https://github.com/ragetools/vi-natives at e1fc1bdeb6a6d87d8c51b0547f2f4314dc65d49b.
+
+Keep the licenses supplied with any separately installed mods.
