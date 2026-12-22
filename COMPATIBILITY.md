@@ -1,6 +1,6 @@
 # Installing script mods
 
-Start with the [manager steps and compatibility table](README.md). Use one script loader per test installation. Keep the manager's bundled compatibility files together and leave third-party binaries and scripts unchanged.
+Start with the [manager setup instructions](README.md). Use one script loader per test installation. Keep the manager's bundled compatibility files together and leave third-party binaries and scripts unchanged.
 
 **Native plugins execute code on your PC.** Only use trusted downloads. The loader does not sandbox native plugins.
 
@@ -33,5 +33,4 @@ Use an empty output location. Review `compatibility.json` for missing dependenci
 
 - If no scripts start, confirm the switch, the game build and native mod support. Check `logs/bbc-loader.log` and `logs/bbc-mods.log`.
 - If one mod crashes, close the game and move that mod and its companion files outside the script directories. Keep a copy of its data.
-- If the VI Emotes wheel opens and music plays without the correct animation, this is a known issue. No third-party file edits are required.
 - To turn off BBCVIHook and its scripts, disable the switch and restart. Your script files and saved data remain in place.
