@@ -6,8 +6,25 @@ BBCVIHook runs native plugins and Luau scripts through [BBC Mods](https://github
 
 1. Close the game. In [BBC Mod Manager](https://github.com/fxceless/bbc-mods/releases/latest), install or update **BBC Mods to 0.7.76**. Use manager 0.3.76 or newer.
 2. Open **Mods → BBCVIHook** to check **Enable BBCVIHook on launch**. The hook defaults to on. Saved settings take priority. Changes take effect on the next game launch.
-3. Add trusted third-party mods separately. The [setup guide](COMPATIBILITY.md) covers folder placement and importing archives. Back up saves before testing.
+3. Back up your saves and [install trusted mods in the folders below](#where-to-put-your-mods).
 4. Launch normally and check `logs/bbc-mods.log` for `[BBCVIHook] v0.5.9.4 ready on 1.0.2.1`. To disable it, turn the switch off and restart.
+
+## Where to put your mods
+
+Start in the launcher folder that contains `mods.ini`. On **VODKA**, this is the folder with `vodka.exe`. On **LARP**, it’s the folder containing `bin`. Keep BBCVIHook mods outside `bin`.
+
+Extract the mod and copy its files to the matching folder. Create any missing folders.
+
+| Mod type | Folder |
+| --- | --- |
+| Luau scripts (`.luau`) | `mods\BBCVIHook\scripts\` |
+| ViceHook scripts (`.asi`) | `mods\BBCVIHook\vice\` |
+| VISE-style native plugins | `mods\BBCVIHook\plugins\` |
+| BBCVIHook SDK plugins | `mods\BBCVIHook\` |
+
+For example, place `MyMod.luau` directly at `mods\BBCVIHook\scripts\MyMod.luau`. Keep the mod’s libraries and media in their original subfolders. Leave the bundled `compat` and `lib` folders intact.
+
+See the [setup guide](COMPATIBILITY.md) for ZIP inspection and troubleshooting.
 
 ## Compatibility
 
