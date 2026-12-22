@@ -11,7 +11,7 @@ python tools/import_mod.py C:/Mods/Downloads --output C:/Mods/Review
 
 Review `compatibility.json` and the original mod instructions before merging the staged `mods` folder. The report groups missing imports and possible gaps across all packages. Each package’s `runtime_checks` list flags features that may need extra data or a host service. It cannot detect every dynamically constructed name, engine conflict or optional API. Duplicate plugin names, conflicting destinations and unsafe paths block the batch. Use `--skip-blocked` to stage only packages without detected errors. Keep original downloads and their licenses. The kit contains no third-party gameplay mods.
 
-## Script compatibility preview
+## Script compatibility
 
 BBCVIHook exposes all 306 x64 exports and 261 Luau functions checked in the pinned inventories, along with script plugin tables through ABI 1.10. Some operations have limited runtime support. It supports per-plugin callbacks, deferred events, cooperative scripts, input, native calls, a HUD and script storage. Each script can supply its own modules under `scripts/lib`. Bundled prompt and list helpers are fallbacks. Read `mods/BBCVIHook/vise.log` for script messages and `logs/bbc-mods.log` for overlay and loader diagnostics.
 

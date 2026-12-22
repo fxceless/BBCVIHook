@@ -20,7 +20,7 @@ Keep related data folders together. Do not overwrite the manager's `compat` or `
 
 ## Inspect ZIP archives
 
-Download the [SDK kit](https://github.com/fxceless/BBCVIHook/releases/tag/v0.5.9.3-wip.1) and extract it outside the game. The optional Python tools require Python 3 and `pefile`. Run these from the kit folder.
+Download the [SDK kit](https://github.com/fxceless/BBCVIHook/releases/tag/v0.5.9.3) and extract it outside the game. The optional Python tools require Python 3 and `pefile`. Run these from the kit folder.
 
 ```powershell
 python tools/import_mod.py C:/Mods/Downloads --dry-run

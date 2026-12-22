@@ -1,4 +1,4 @@
-# BBCVIHook 0.5.9.3 · WIP
+# BBCVIHook 0.5.9.3
 
 BBCVIHook runs native plugins and Luau scripts through [BBC Mods](https://github.com/fxceless/bbc-mods). It targets **Windows x64, offline single-player, game build 1.0.2.1**. The compatibility libraries come with BBCVIHook. You do not need to install VISE or ViceHook separately.
 
@@ -15,7 +15,7 @@ Script-based mods work. Animation-based mods can fail because of conflicts.
 
 ## For mod authors
 
-The [Windows SDK and release files](https://github.com/fxceless/BBCVIHook/releases/tag/v0.5.9.3-wip.1) include C, C++ and Rust interfaces, example plugins and archive inspection tools. Players using BBC Mod Manager already have the runtime. See [SDK and build instructions](SDK.md) and [third-party notices](THIRD-PARTY-NOTICES.txt).
+The [Windows SDK and release files](https://github.com/fxceless/BBCVIHook/releases/tag/v0.5.9.3) include C, C++ and Rust interfaces, example plugins and archive inspection tools. Players using BBC Mod Manager already have the runtime. See [SDK and build instructions](SDK.md) and [third-party notices](THIRD-PARTY-NOTICES.txt).
 
 ## Report a problem
 
