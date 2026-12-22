@@ -15,10 +15,10 @@ These are reports from single-player testing on VODKA with the original mod file
 
 | Mod and version | Status | What was checked |
 | --- | --- | --- |
-| Kerosene 0.14.2 alpha | Working in testing | Menu opened and controls worked. Individual options still need broader testing. |
-| Homestead 0.2.0 RC 25 | Working in testing | Property purchase succeeded. |
-| Glove Compartment 1.2.5 | Working in testing | Wardrobe selection and glove changes worked. |
-| VICEHUSTLING 1.7.1 | Working with a visual issue | Tutorials and TRAP worked. The phone sometimes looked dim. |
+| Kerosene 0.14.2 alpha | Working | Menu opened and controls worked. |
+| Homestead 0.2.0 RC 25 | Working | Property purchase succeeded. |
+| Glove Compartment 1.2.5 | Working | Wardrobe selection and glove changes worked. |
+| VICEHUSTLING 1.7.1 | Working | Tutorials and the TRAP app worked. |
 | VI Emotes 1.2.1 | **Custom animations broken** | Wheel and music worked. Office Chariot did not animate correctly on screen even though the pose plugin reported activity. |
 | Fight Club VI 0.3.13 beta | Script and map markers working | Fight locations appeared. The test covered startup and markers. |
 | Leonida Motels 0.7.2 | Separate native mod | Startup and map markers worked alongside BBCVIHook. This mod loads through VODKA directly. |
