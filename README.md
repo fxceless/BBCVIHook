@@ -2,7 +2,7 @@
 
 BBCVIHook runs native plugins and Luau scripts through [BBC Mods](https://github.com/fxceless/bbc-mods). It targets **Windows x64, offline single-player, game build 1.0.2.1**. The compatibility libraries come with BBCVIHook. You do not need to install VISE or ViceHook separately.
 
-**[Kerosene is supported through BBCVIHook](#install-kerosene-with-bbcvihook).**
+**[Install Kerosene (.asi)](#install-kerosene-with-bbcvihook)** · **[Install Homestead and other standalone DLL mods](#install-homestead-and-other-standalone-dll-mods)**
 
 ## Get started
 
@@ -15,14 +15,15 @@ BBCVIHook runs native plugins and Luau scripts through [BBC Mods](https://github
 
 Start in the launcher folder that contains `mods.ini`. On **VODKA**, this is the folder with `vodka.exe`. On **LARP**, it’s the folder containing `bin`. Keep BBCVIHook mods outside `bin`.
 
-Extract the mod and copy its files to the matching folder. Create any missing folders.
+Check which loader the mod requires. Several types use `.dll` files. Extract the mod and copy its files to the matching folder. Create any missing folders.
 
 | Mod type | Folder |
 | --- | --- |
+| [Standalone `.dll` mods like Homestead](#install-homestead-and-other-standalone-dll-mods) | `mods\` |
 | Luau scripts (`.luau`) | `mods\BBCVIHook\scripts\` |
-| ViceHook scripts (`.asi`) | `mods\BBCVIHook\vice\` |
-| VISE-style native plugins | `mods\BBCVIHook\plugins\` |
-| BBCVIHook SDK plugins | `mods\BBCVIHook\` |
+| ViceHook scripts (`.asi`, `.dll`) | `mods\BBCVIHook\vice\` |
+| VISE-style native plugins (`.dll`, `.asi`) | `mods\BBCVIHook\plugins\` |
+| BBCVIHook SDK plugins (`.dll`) | `mods\BBCVIHook\` |
 
 For example, place `MyMod.luau` directly at `mods\BBCVIHook\scripts\MyMod.luau`. Keep the mod’s libraries and media in their original subfolders. Leave the bundled `compat` and `lib` folders intact.
 
@@ -51,6 +52,28 @@ Launcher folder/
 ```
 
 Launch the game and enter free roam. Press **F4** (the default key) to open Kerosene. If the menu stays closed, check `logs\bbc-mods.log` for `[BBCVIHook] Loaded Vice plugin Kerosene.asi`.
+
+### Install Homestead and other standalone DLL mods
+
+Standalone DLL mods go directly in your launcher’s **`mods\`** folder. Homestead works with BBCVIHook on or off.
+
+1. Close the game. On **VODKA**, select **Mods → Folders → Open folder** to open `mods` beside `vodka.exe`. On **LARP**, open `mods` beside `bin`.
+2. Extract the Homestead Windows ZIP to a temporary folder. Copy **`homestead.dll` and the entire `Homestead` folder** into `mods\`. Keep them side by side, outside `BBCVIHook\`.
+3. Enable **Native mods** in your launcher. On VODKA, make sure `homestead.dll` is enabled too. Keep only one copy of the DLL across all mod folders.
+
+```text
+Launcher folder/
+├── mods.ini
+└── mods/
+    ├── BBCVIHook/
+    ├── homestead.dll
+    └── Homestead/
+        ├── natives.tsv
+        ├── properties/
+        └── …
+```
+
+Launch the game and pause in free roam. Select **Homestead** or press **H** if the menu entry is missing. If it won’t open, check `mods\Homestead\homestead.log` for a new `loaded into process` entry. If there’s no new entry, recheck the folder and launcher settings.
 
 ## Compatibility
 
