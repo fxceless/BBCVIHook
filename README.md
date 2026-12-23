@@ -2,6 +2,8 @@
 
 BBCVIHook runs native plugins and Luau scripts through [BBC Mods](https://github.com/fxceless/bbc-mods). It targets **Windows x64, offline single-player, game build 1.0.2.1**. The compatibility libraries come with BBCVIHook. You do not need to install VISE or ViceHook separately.
 
+**[Kerosene is supported through BBCVIHook](#install-kerosene-with-bbcvihook).**
+
 ## Get started
 
 1. Close the game. In [BBC Mod Manager](https://github.com/fxceless/bbc-mods/releases/latest), install or update **BBC Mods to 0.7.76**. Use manager 0.3.76 or newer.
@@ -25,6 +27,30 @@ Extract the mod and copy its files to the matching folder. Create any missing fo
 For example, place `MyMod.luau` directly at `mods\BBCVIHook\scripts\MyMod.luau`. Keep the mod’s libraries and media in their original subfolders. Leave the bundled `compat` and `lib` folders intact.
 
 See the [setup guide](COMPATIBILITY.md) for ZIP inspection and troubleshooting.
+
+### Install Kerosene with BBCVIHook
+
+1. Close the game. In **BBC Mod Manager → Mods → BBCVIHook**, check **Enable BBCVIHook on launch**.
+2. Extract the Kerosene ZIP to a temporary folder. Skip its installer. Leave the ZIP’s `xinput1_4.dll` and `ViceHook.dll` in the temporary folder so you keep the BBC Mods loader and BBCVIHook’s compatibility files.
+3. From the ZIP’s `mods` folder, copy **only `Kerosene.asi` and the entire `Kerosene` folder** into `mods\BBCVIHook\vice\`. Keep them side by side and preserve all subfolders.
+
+Your launcher folder should look like this on both VODKA and LARP. On LARP, `mods` goes beside `bin`.
+
+```text
+Launcher folder/
+├── mods.ini
+└── mods/
+    └── BBCVIHook/
+        └── vice/
+            ├── Kerosene.asi
+            └── Kerosene/
+                ├── locales/
+                ├── pricedown/
+                ├── themes/
+                └── …
+```
+
+Launch the game and enter free roam. Press **F4** (the default key) to open Kerosene. If the menu stays closed, check `logs\bbc-mods.log` for `[BBCVIHook] Loaded Vice plugin Kerosene.asi`.
 
 ## Compatibility
 
